@@ -1,0 +1,359 @@
+.footer {
+  width: 100%;
+  padding: 32px 0 24px;
+  background: #111111;
+  color: #f2f0eb;
+}
+
+.footerContainer {
+  width: min(100% - 48px, 1000px);
+  margin: 0 auto;
+}
+
+.footerTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 28px;
+}
+import React from 'react';
+import styles from './Footer.module.css';
+import { FaGithub, FaLinkedin, FaInstagram } from 'react-icons/fa';
+import { FiArrowUpRight } from 'react-icons/fi';
+
+const Footer = () => {
+  const currentYear = new Date().getFullYear();
+
+  const navigation = [
+    { label: 'Home', href: '#home' },
+    { label: 'About', href: '#about' },
+    { label: 'Skills', href: '#skills' },
+    { label: 'Projects', href: '#projects' },
+    { label: 'Contact', href: '#contact' },
+  ];
+
+  const socials = [
+    {
+      label: 'GitHub',
+      href: 'https://github.com/rama1581',
+      icon: FaGithub,
+    },
+    {
+      label: 'LinkedIn',
+      href: 'https://www.linkedin.com/in/muhammad-zidan-ramadhan-47b9892a8/',
+      icon: FaLinkedin,
+    },
+    {
+      label: 'Instagram',
+      href: 'https://instagram.com/rama.mzr',
+      icon: FaInstagram,
+    },
+  ];
+
+  return (
+    <footer className={styles.footer}>
+      <div className={styles.footerContainer}>
+        <div className={styles.footerTop}>
+          <a href="#home" className={styles.footerBrand}>
+            <span className={styles.brandMark}>ZR.</span>
+            <span className={styles.brandName}>
+              Muhammad Zidan Ramadhan
+            </span>
+          </a>
+
+          <span className={styles.footerLocation}>
+            Bandung, Indonesia
+          </span>
+        </div>
+
+        <div className={styles.footerDivider} />
+
+        <div className={styles.footerMiddle}>
+          <nav className={styles.footerNavigation} aria-label="Footer navigation">
+            {navigation.map((item) => (
+              <a key={item.label} href={item.href}>
+                {item.label}
+              </a>
+            ))}
+          </nav>
+
+          <div className={styles.footerSocials}>
+            {socials.map((social) => {
+              const Icon = social.icon;
+
+              return (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.label}
+                  title={social.label}
+                >
+                  <Icon />
+                  <FiArrowUpRight className={styles.socialArrow} />
+                </a>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className={styles.footerBottom}>
+          <small>
+            &copy; {currentYear} Muhammad Zidan Ramadhan.
+          </small>
+
+          <small className={styles.footerCredit}>
+            Designed & built with care.
+          </small>
+
+          <a href="#home" className={styles.backToTop}>
+            Back to top <span>↑</span>
+          </a>
+        </div>
+      </div>
+    </footer>
+  );
+};
+
+export default Footer;
+.footerBrand {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.brandMark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #d99a65;
+  border-radius: 50%;
+  color: #d99a65;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+.brandName {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.footerLocation {
+  color: #a3a19c;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 300;
+}
+
+.footerDivider {
+  width: 100%;
+  height: 1px;
+  background: #30302e;
+}
+
+.footerMiddle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 28px 0;
+}
+
+.footerNavigation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 28px;
+}
+
+.footerNavigation a {
+  color: #a3a19c;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 300;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footerNavigation a:hover {
+  color: #d99a65;
+}
+
+.footerSocials {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footerSocials a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 9px;
+  border: 1px solid #30302e;
+  border-radius: 50px;
+  color: #a3a19c;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.footerSocials a:hover {
+  border-color: #d99a65;
+  background: #191919;
+  color: #d99a65;
+}
+
+.socialArrow {
+  width: 11px;
+  height: 11px;
+  opacity: 0.7;
+}
+
+.footerBottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #30302e;
+}
+
+.footerBottom small {
+  color: #777570;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 300;
+  line-height: 1.8;
+}
+
+.backToTop {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #a3a19c;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.72rem;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.backToTop span {
+  color: #d99a65;
+  font-size: 1rem;
+  transition: transform 0.2s ease;
+}
+
+.backToTop:hover {
+  color: #f2f0eb;
+}
+
+.backToTop:hover span {
+  transform: translateY(-3px);
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .footerMiddle {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .footerNavigation {
+    gap: 20px;
+  }
+
+  .footerBottom {
+    flex-wrap: wrap;
+  }
+
+  .footerCredit {
+    display: none;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .footer {
+    padding-top: 24px;
+  }
+
+  .footerContainer {
+    width: calc(100% - 36px);
+  }
+
+  .footerTop {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+    padding-bottom: 22px;
+  }
+
+  .brandMark {
+    width: 38px;
+    height: 38px;
+    font-size: 0.8rem;
+  }
+
+  .brandName {
+    font-size: 0.82rem;
+  }
+
+  .footerLocation {
+    font-size: 0.73rem;
+  }
+
+  .footerMiddle {
+    gap: 24px;
+    padding: 24px 0;
+  }
+
+  .footerNavigation {
+    gap: 16px 22px;
+  }
+
+  .footerNavigation a {
+    font-size: 0.76rem;
+  }
+
+  .footerBottom {
+    align-items: flex-start;
+    gap: 12px;
+    padding-top: 18px;
+  }
+
+  .footerBottom small {
+    max-width: 70%;
+    font-size: 0.65rem;
+  }
+
+  .backToTop {
+    font-size: 0.68rem;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .footerNavigation a,
+  .footerSocials a,
+  .backToTop,
+  .backToTop span {
+    transition: none;
+  }
+}
