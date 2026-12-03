@@ -1,162 +1,158 @@
-import React from 'react';
+
 import { motion, useReducedMotion } from 'framer-motion';
 import styles from './About.module.css';
 import aboutImage from '../assets/about-me-image.jpg';
-import { FiArrowUpRight } from 'react-icons/fi';
 
-const About = () => {
+const experience = [
+  {
+    title: 'Web development',
+    role: 'Yayasan Taruna Bakti · Internship',
+    highlights: [
+      'School website development',
+      'React & Laravel',
+      'Website deployment',
+      'Backend integration',
+    ],
+  },
+  {
+    title: 'Network & IT support',
+    role: 'Yayasan Taruna Bakti · Internship',
+    highlights: [
+      'Network administration',
+      'Router & access point configuration',
+      'Server configuration',
+      'Firewall monitoring',
+      'Windows installation & troubleshooting',
+    ],
+  },
+  {
+    title: 'Teaching & recognition',
+    role: 'Telkom University',
+    highlights: [
+      'Operating Systems practicum assistant',
+      'Object-Oriented Programming practicum assistant',
+      'Best Presenter · IC2IE 2026',
+    ],
+  },
+];
+
+export default function About() {
   const reduceMotion = useReducedMotion();
 
-  const highlights = [
-    {
-      number: '01',
-      title: 'Development',
-      description: 'Web, mobile applications, and Unity games.',
-    },
-    {
-      number: '02',
-      title: 'Infrastructure',
-      description: 'Networking, deployment, and troubleshooting.',
-    },
-    {
-      number: '03',
-      title: 'Recognition',
-      description: 'Best Presenter · IC2IE 2026.',
-    },
-  ];
-
-  const reveal = (delay = 0) => ({
-    initial: reduceMotion ? false : { opacity: 0, y: 16 },
+  const reveal = {
+    initial: reduceMotion ? false : { opacity: 0, y: 14 },
     whileInView: { opacity: 1, y: 0 },
     viewport: { once: true, amount: 0.15 },
     transition: {
-      duration: reduceMotion ? 0 : 0.6,
-      delay: reduceMotion ? 0 : delay,
-      ease: [0.22, 1, 0.36, 1],
+      duration: reduceMotion ? 0 : 0.45,
+      ease: 'easeOut',
     },
-  });
+  };
 
   return (
-    <section id="about" className={styles.aboutSection}>
-      <div className={`container ${styles.aboutContainer}`}>
-        <motion.header
-          className={styles.sectionHeading}
-          {...reveal(0)}
-        >
-          <span className={styles.sectionEyebrow}>
-            01 / ABOUT
-          </span>
+    <section
+      id="about"
+      className={styles.section}
+      aria-labelledby="about-title"
+    >
+      <div className={styles.container}>
+        <header className={styles.heading}>
+          <motion.div {...reveal}>
+            <p className={styles.eyebrow}>01 / ABOUT</p>
+            <h2 id="about-title" className={styles.title}>
+              A little about
+              <span> my work</span>
+            </h2>
+          </motion.div>
 
-          <h2 className={styles.sectionTitle}>
-            More than
-            <br />
-            just <span>code.</span>
-          </h2>
+          <motion.p className={styles.headingNote} {...reveal}>
+            Software, systems, and the practical work behind them.
+          </motion.p>
+        </header>
 
-          <p className={styles.headingDescription}>
-            A little about the person behind the projects.
-          </p>
-        </motion.header>
-
-        <div className={styles.aboutGrid}>
-          <motion.figure
-            className={styles.aboutImage}
-            {...reveal(0.1)}
-          >
+        <div className={styles.layout}>
+          <motion.figure className={styles.portrait} {...reveal}>
             <img
               src={aboutImage}
-              alt="Zidan Ramadhan"
+              alt="Portrait of Muhammad Zidan Ramadhan"
               loading="lazy"
             />
 
-            <figcaption className={styles.imageCaption}>
-              <span>MUHAMMAD ZIDAN RAMADHAN</span>
-              <span>BANDUNG, INDONESIA</span>
+            <figcaption>
+              <span>Muhammad Zidan Ramadhan</span>
+              <span>Bandung, Indonesia</span>
             </figcaption>
           </motion.figure>
 
-          <div className={styles.aboutContent}>
-            <motion.div
-              className={styles.aboutDescription}
-              {...reveal(0.15)}
-            >
-              <span className={styles.contentLabel}>
-                A BIT ABOUT MYSELF
-              </span>
-
-              <p className={styles.leadText}>
-                I'm an Informatics graduate from Telkom University
-                with an interest in building useful software and
-                understanding the systems behind it.
+          <div className={styles.body}>
+            <motion.div className={styles.introduction} {...reveal}>
+              <p className={styles.lead}>
+                I’m an Informatics graduate from Telkom University interested
+                in building useful software and understanding the systems
+                that support it.
               </p>
 
               <p>
-                My experience spans web and mobile development,
-                network administration, and game development with
-                Unity. During my internship, I contributed to a
-                school website and worked with infrastructure,
-                deployment, and technical troubleshooting.
+                My experience includes web and mobile application development,
+                network administration, and interactive projects with Unity.
+                During my internship at Yayasan Taruna Bakti, I contributed
+                to a school website while also working on deployment,
+                infrastructure, and IT support.
               </p>
 
               <p>
-                I've also served as a practicum assistant for
-                Object-Oriented Programming and Operating Systems.
-                I enjoy exploring new technologies, learning through
-                hands-on projects, and finding practical ways to
-                solve problems.
+                I also served as a practicum assistant for Operating Systems
+                and Object-Oriented Programming. These experiences have
+                helped me approach technology from both a development and
+                operational perspective.
               </p>
             </motion.div>
 
-            <motion.div
-              className={styles.highlights}
-              {...reveal(0.25)}
-            >
-              <span className={styles.contentLabel}>
-                WHAT I WORK ON
-              </span>
+            <motion.div className={styles.experience} {...reveal}>
+              <div className={styles.sectionLabel}>
+                Experience & recognition
+              </div>
 
-              <div className={styles.highlightList}>
-                {highlights.map((item) => (
+              <div className={styles.experienceList}>
+                {experience.map((item, index) => (
                   <article
-                    className={styles.highlightItem}
-                    key={item.number}
+                    className={styles.experienceItem}
+                    key={item.title}
                   >
-                    <span className={styles.highlightNumber}>
-                      {item.number}
-                    </span>
+                    <div className={styles.experienceHeader}>
+                      <span className={styles.experienceNumber}>
+                        0{index + 1}
+                      </span>
 
-                    <div className={styles.highlightText}>
-                      <h3>{item.title}</h3>
-                      <p>{item.description}</p>
+                      <div>
+                        <h3>{item.title}</h3>
+                        <span className={styles.experienceRole}>
+                          {item.role}
+                        </span>
+                      </div>
                     </div>
 
-                    <span className={styles.highlightMark}>
-                      ↗
-                    </span>
+                    <ul className={styles.highlightList}>
+                      {item.highlights.map((highlight) => (
+                        <li key={highlight}>{highlight}</li>
+                      ))}
+                    </ul>
                   </article>
                 ))}
               </div>
             </motion.div>
 
-            <motion.div
-              className={styles.aboutActions}
-              {...reveal(0.3)}
+            <motion.a
+              className={styles.projectsLink}
+              href="#projects"
+              {...reveal}
             >
-              <a href="#contact" className={styles.contactLink}>
-                Let's talk
-                <FiArrowUpRight aria-hidden="true" />
-              </a>
-            </motion.div>
+              Explore selected projects
+              <span aria-hidden="true">↗</span>
+            </motion.a>
           </div>
-        </div>
-
-        <div className={styles.sectionFooter}>
-          <span>CURIOUS BY NATURE.</span>
-          <span>ALWAYS BUILDING.</span>
         </div>
       </div>
     </section>
   );
-};
-
-export default About;
+}

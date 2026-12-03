@@ -1,128 +1,74 @@
-import React, { useState, useEffect } from 'react';
-import { Link } from 'react-scroll';
-import { FaBars, FaTimes } from 'react-icons/fa';
+import { useEffect, useState } from 'react';
 import styles from './Navbar.module.css';
 
-const navLinks = ['home', 'about', 'skills', 'projects', 'contact'];
+const navLinks = [
+  { label: 'About', href: '#about' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Contact', href: '#contact' },
+];
 
-const Navbar = () => {
+export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 30);
-    };
-
+    const handleScroll = () => setIsScrolled(window.scrollY > 12);
     handleScroll();
-
     window.addEventListener('scroll', handleScroll, { passive: true });
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth > 768) {
-        setIsMobileMenuOpen(false);
-      }
-    };
-
-    window.addEventListener('resize', handleResize);
-
-    return () => {
-      window.removeEventListener('resize', handleResize);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!isMobileMenuOpen) return;
+    if (!isMobileMenuOpen) return undefined;
 
     const handleEscape = (event) => {
-      if (event.key === 'Escape') {
-        setIsMobileMenuOpen(false);
-      }
+      if (event.key === 'Escape') setIsMobileMenuOpen(false);
     };
 
     document.addEventListener('keydown', handleEscape);
-
-    return () => {
-      document.removeEventListener('keydown', handleEscape);
-    };
+    return () => document.removeEventListener('keydown', handleEscape);
   }, [isMobileMenuOpen]);
 
-  const closeMobileMenu = () => {
-    setIsMobileMenuOpen(false);
-  };
-
-  const toggleMobileMenu = () => {
-    setIsMobileMenuOpen((prev) => !prev);
-  };
+  const closeMenu = () => setIsMobileMenuOpen(false);
 
   return (
-    <nav
-      className={`${styles.navbar} ${
-        isScrolled ? styles.scrolled : ''
-      }`}
-      aria-label="Main navigation"
-    >
-      <div className={styles.navContainer}>
-        <Link
-          to="home"
-          smooth
-          duration={500}
-          className={styles.logo}
-          onClick={closeMobileMenu}
+    <header className={`${styles.header} ${isScrolled ? styles.scrolled : ''}`}>
+      <nav className={styles.navContainer} aria-label="Main navigation">
+        <a
+          href="#home"
+          className={styles.brand}
+          onClick={closeMenu}
           aria-label="Muhammad Zidan Ramadhan, home"
         >
-          <span className={styles.logoMark}>ZR.</span>
-          <span className={styles.logoText}>Muhammad Zidan Ramadhan</span>
-        </Link>
+          <span>ZR.</span>
+          <span className={styles.brandName}>Muhammad Zidan Ramadhan</span>
+        </a>
 
         <button
           type="button"
-          className={`${styles.mobileMenuIcon} ${
-            isMobileMenuOpen ? styles.menuOpen : ''
-          }`}
-          onClick={toggleMobileMenu}
+          className={styles.menuToggle}
+          onClick={() => setIsMobileMenuOpen((open) => !open)}
           aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={isMobileMenuOpen}
-          aria-controls="portfolio-navigation"
+          aria-controls="primary-navigation"
         >
-          {isMobileMenuOpen ? <FaTimes /> : <FaBars />}
+          <span aria-hidden="true">{isMobileMenuOpen ? '×' : 'Menu'}</span>
         </button>
 
         <ul
-          id="portfolio-navigation"
-          className={`${styles.navMenu} ${
-            isMobileMenuOpen ? styles.active : ''
-          }`}
+          id="primary-navigation"
+          className={`${styles.navList} ${isMobileMenuOpen ? styles.navListOpen : ''}`}
         >
-          {navLinks.map((link, index) => (
-            <li key={link}>
-              <Link
-                to={link}
-                smooth
-                duration={500}
-                spy
-                offset={-85}
-                activeClass={styles.activeLink}
-                className={styles.navLink}
-                onClick={closeMobileMenu}
-              >
-                <span className={styles.navIndex}>
-                  0{index + 1}
-                </span>
-                {link.charAt(0).toUpperCase() + link.slice(1)}
-              </Link>
+          {navLinks.map((item) => (
+            <li key={item.href}>
+              <a href={item.href} onClick={closeMenu}>
+                {item.label}
+              </a>
             </li>
           ))}
         </ul>
-      </div>
-    </nav>
+      </nav>
+    </header>
   );
-};
-
-export default Navbar;
+}

@@ -1,37 +1,44 @@
-/* src/variables.css */
-
+/* Shared visual tokens for the warm, restrained portfolio system. */
 :root {
-  /* Background */
-  --color-bg: #111111;
-  --color-bg-variant: #191919;
-  --color-surface: #1E1E1E;
+  color-scheme: light;
 
-  /* Text */
-  --color-white: #F2F0EB;
-  --color-light: #A3A19C;
-  --color-text-muted: #777570;
+  --color-bg: #F4F2ED;
+  --color-surface: #FFFFFF;
+  --color-text: #20211F;
+  --color-text-muted: #62645F;
+  --color-text-soft: #777A73;
+  --color-border: #D9D7D0;
+  --color-primary: #A85F43;
+  --color-primary-hover: #87482F;
+  --color-on-primary: #FFFFFF;
 
-  /* Accent */
-  --color-primary: #D99A65;
-  --color-primary-variant: #D99A65;
-  --color-accent-cyan: #D99A65;
+  /* Temporary aliases keep not-yet-redesigned sections stable during migration. */
+  --color-white: var(--color-text);
+  --color-light: var(--color-text-muted);
+  --color-bg-variant: #ECEAE4;
+  --color-text-soft: #777A73;
 
-  /* Borders */
-  --color-border: #30302E;
+  --font-main: Inter, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, monospace;
 
-  /* Shadows */
-  --neon-glow-primary: none;
-  --neon-glow-cyan: none;
+  --container-width: 1120px;
+  --page-gutter: clamp(1.25rem, 5vw, 4rem);
+  --nav-height: 4.75rem;
 
-  /* Fonts */
-  --font-main: 'Poppins', sans-serif;
-  --font-mono: 'Fira Code', monospace;
+  --space-1: 0.5rem;
+  --space-2: 0.75rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2rem;
+  --space-6: 3rem;
+  --space-7: 4rem;
+  --space-8: 5.5rem;
+  --space-9: 7rem;
 
-  /* Transitions */
-  --transition: all 300ms ease;
+  --radius-sm: 4px;
+  --radius-md: 8px;
 
-  /* Container */
-  --container-width-lg: 80%;
-  --container-width-md: 90%;
-  --container-width-sm: 90%;
+  --transition-fast: 160ms ease;
+  --transition-base: 220ms ease;
 }

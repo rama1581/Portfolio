@@ -1,9 +1,7 @@
-import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import styles from './Contact.module.css';
 import { MdOutlineEmail } from 'react-icons/md';
 import { RiLinkedinBoxLine, RiInstagramLine } from 'react-icons/ri';
-import { FiArrowUpRight } from 'react-icons/fi';
+import styles from './Contact.module.css';
 
 const contactOptions = [
   {
@@ -11,101 +9,83 @@ const contactOptions = [
     platform: 'Email',
     handle: 'muhammadzidanramadhan31@gmail.com',
     link: 'mailto:muhammadzidanramadhan31@gmail.com',
-    cta: 'Send an email',
+    action: 'Send an email',
   },
   {
     icon: RiLinkedinBoxLine,
     platform: 'LinkedIn',
     handle: 'Muhammad Zidan Ramadhan',
     link: 'https://www.linkedin.com/in/muhammad-zidan-ramadhan-47b9892a8/',
-    cta: 'Connect with me',
+    action: 'View profile',
   },
   {
     icon: RiInstagramLine,
     platform: 'Instagram',
     handle: '@rama.mzr',
     link: 'https://instagram.com/rama.mzr',
-    cta: 'Follow my updates',
+    action: 'View profile',
   },
 ];
 
-const Contact = () => {
-  const shouldReduceMotion = useReducedMotion();
+export default function Contact() {
+  const reduceMotion = useReducedMotion();
 
   return (
-    <section id="contact" className={styles.contactSection}>
-      <div className={styles.contactContainer}>
-        <motion.div
-          className={styles.contactHeader}
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.6 }}
-        >
-          <span className={styles.sectionEyebrow}>04 / GET IN TOUCH</span>
+    <section id="contact" className={styles.section} aria-labelledby="contact-title">
+      <div className={styles.container}>
+        <div className={styles.heading}>
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: reduceMotion ? 0 : 0.35 }}
+          >
+            <p className={styles.eyebrow}>04 / CONTACT</p>
+            <h2 id="contact-title" className={styles.title}>
+              Have something
+              <span> to discuss?</span>
+            </h2>
+          </motion.div>
 
-          <h2 className={styles.sectionTitle}>
-            Let's start a <span>conversation.</span>
-          </h2>
-
-          <p className={styles.sectionDescription}>
-            Have a project in mind, an opportunity to share, or just want to
-            connect? Feel free to reach out.
-          </p>
-        </motion.div>
-
-        <div className={styles.contactList}>
-          {contactOptions.map((option, index) => {
-            const Icon = option.icon;
-            const isEmail = option.platform === 'Email';
-
-            return (
-              <motion.a
-                key={option.platform}
-                href={option.link}
-                target={isEmail ? undefined : '_blank'}
-                rel={isEmail ? undefined : 'noopener noreferrer'}
-                className={styles.contactOption}
-                initial={
-                  shouldReduceMotion ? false : { opacity: 0, y: 20 }
-                }
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{
-                  duration: 0.5,
-                  delay: shouldReduceMotion ? 0 : index * 0.12,
-                }}
-              >
-                <div className={styles.contactIconWrapper}>
-                  <Icon className={styles.contactIcon} />
-                </div>
-
-                <div className={styles.contactInfo}>
-                  <span className={styles.contactPlatform}>
-                    {option.platform}
-                  </span>
-
-                  <span className={styles.contactHandle}>
-                    {option.handle}
-                  </span>
-                </div>
-
-                <div className={styles.contactAction}>
-                  <span>{option.cta}</span>
-                  <FiArrowUpRight className={styles.contactArrow} />
-                </div>
-              </motion.a>
-            );
-          })}
+          <motion.p
+            className={styles.description}
+            initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: reduceMotion ? 0 : 0.35 }}
+          >
+            For professional opportunities, project conversations, or simply
+            getting in touch, you can reach me through these channels.
+          </motion.p>
         </div>
 
-        <footer className={styles.contactFooter}>
-          <span>Bandung, Indonesia</span>
-          <span>Designed & built by Muhammad Zidan Ramadhan</span>
-        </footer>
+        <div className={styles.contactList}>
+          {contactOptions.map(({ icon: Icon, platform, handle, link, action }, index) => (
+            <motion.a
+              key={platform}
+              className={styles.contactItem}
+              href={link}
+              target={platform === 'Email' ? undefined : '_blank'}
+              rel={platform === 'Email' ? undefined : 'noopener noreferrer'}
+              initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{
+                duration: reduceMotion ? 0 : 0.3,
+                delay: reduceMotion ? 0 : index * 0.04,
+              }}
+            >
+              <span className={styles.platform}>{platform}</span>
+              <span className={styles.handle}>{handle}</span>
+              <span className={styles.action}>
+                {action}
+                <span aria-hidden="true">↗</span>
+              </span>
+              <Icon className={styles.icon} aria-hidden="true" />
+            </motion.a>
+          ))}
+        </div>
       </div>
     </section>
   );
-};
-
-export default Contact;
+}

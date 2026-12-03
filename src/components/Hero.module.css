@@ -1,384 +1,142 @@
-.heroContainer {
-  --hero-bg: #111111;
-  --hero-text: #F2F0EB;
-  --hero-muted: #A3A19C;
-  --hero-accent: #D99A65;
-  --hero-border: #30302E;
-
-  position: relative;
+.hero {
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: max(760px, 92svh);
-  padding: 130px 8% 105px;
-  overflow: hidden;
-  background: var(--hero-bg);
-  color: var(--hero-text);
-}
-
-.heroContent {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: 1180px;
-  margin: 0 auto;
-}
-
-/* Intro label */
-
-.introLabel {
-  display: flex;
+  min-height: min(850px, 100svh);
   align-items: center;
-  gap: 12px;
-  margin-bottom: 30px;
-  color: var(--hero-muted);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 1.8px;
-  line-height: 1.6;
+  padding: calc(var(--nav-height) + 5rem) 0 3rem;
+  background: var(--color-bg);
 }
 
-.labelLine {
-  display: inline-block;
-  width: 28px;
-  height: 1px;
-  flex-shrink: 0;
-  background: var(--hero-accent);
+.container {
+  width: min(calc(100% - (var(--page-gutter) * 2)), var(--container-width));
+  margin-inline: auto;
 }
 
-/* Heading */
-
-.headingWrapper {
-  max-width: 100%;
+.intro {
+  margin: 0 0 1.75rem;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
 }
 
-.heroTitle {
+.title {
+  max-width: 1000px;
   margin: 0;
-  color: var(--hero-text);
-  font-size: clamp(4rem, 8.3vw, 7.8rem);
-  font-weight: 650;
-  line-height: 0.99;
+  font-size: clamp(3.5rem, 9.1vw, 7.6rem);
+  font-weight: 550;
   letter-spacing: -0.075em;
-  overflow-wrap: anywhere;
+  line-height: 0.98;
 }
 
-.nameAccent {
-  color: var(--hero-accent);
+.title span {
+  display: block;
+  color: var(--color-primary);
 }
 
-.period {
-  color: var(--hero-text);
+.details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 2rem;
+  max-width: 900px;
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
 }
 
-/* Animated role */
+.role {
+  max-width: 540px;
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  line-height: 1.75;
+}
 
-.roleWrapper {
+.actions {
   display: flex;
-  align-items: baseline;
   flex-wrap: wrap;
-  gap: 10px;
-  min-height: 42px;
-  margin-top: 30px;
-  font-size: clamp(1.3rem, 2.5vw, 2rem);
-  font-weight: 450;
-  letter-spacing: -0.035em;
-}
-
-.roleStatic {
-  color: var(--hero-muted);
-}
-
-.heroSubtitle {
-  color: var(--hero-text);
-}
-
-/* Description */
-
-.heroDescription {
-  max-width: 570px;
-  margin: 22px 0 0;
-  color: var(--hero-muted);
-  font-size: 0.98rem;
-  font-weight: 400;
-  line-height: 1.9;
-}
-
-/* Buttons */
-
-.cta {
-  display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 24px;
-  margin-top: 32px;
+  gap: 1rem 1.5rem;
 }
 
-.primaryButton,
-.secondaryButton {
+.primaryAction,
+.secondaryAction {
   display: inline-flex;
+  min-height: 46px;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  min-height: 48px;
   font-size: 0.88rem;
   font-weight: 550;
-  text-decoration: none;
-  cursor: pointer;
-  transition:
-    color 0.2s ease,
-    background-color 0.2s ease,
-    border-color 0.2s ease;
 }
 
-.primaryButton {
-  padding: 0 18px;
-  color: #17120E;
-  background: var(--hero-accent);
-  border: 1px solid var(--hero-accent);
+.primaryAction {
+  padding: 0 1rem;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
 }
 
-.primaryButton:hover {
-  background: #E7AD7D;
-  border-color: #E7AD7D;
+.primaryAction:hover {
+  border-color: var(--color-primary-hover);
+  background: var(--color-primary-hover);
 }
 
-.primaryButton svg {
-  font-size: 1.05rem;
-  transition: transform 0.2s ease;
+.secondaryAction {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-decoration-color: var(--color-border);
+  text-underline-offset: 5px;
+  transition: color var(--transition-fast);
 }
 
-.primaryButton:hover svg {
-  transform: translate(2px, -2px);
+.secondaryAction:hover {
+  color: var(--color-primary-hover);
 }
 
-.secondaryButton {
-  gap: 9px;
-  padding: 0 0 2px;
-  color: var(--hero-text);
-  border: 0;
-  border-bottom: 1px solid var(--hero-border);
-  background: transparent;
-}
-
-.secondaryButton:hover {
-  color: var(--hero-accent);
-  border-bottom-color: var(--hero-accent);
-}
-
-.secondaryButton svg {
-  font-size: 1rem;
-}
-
-/* Profile metadata */
-
-.profileMeta {
+.bottomLine {
   display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-  margin-top: 42px;
-  color: var(--hero-muted);
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-top: clamp(4rem, 9vw, 7rem);
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-soft);
   font-size: 0.78rem;
 }
 
-.location {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+.bottomLine a {
+  color: var(--color-text-muted);
 }
 
-.location svg {
-  color: var(--hero-accent);
-  font-size: 0.95rem;
+.bottomLine a:hover {
+  color: var(--color-primary);
 }
-
-.metaDivider {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: #68645E;
-}
-
-/* Bottom navigation */
-
-.heroBottom {
-  position: absolute;
-  right: 8%;
-  bottom: 28px;
-  left: 8%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  padding-top: 17px;
-  border-top: 1px solid var(--hero-border);
-}
-
-.bottomNote,
-.sectionNumber {
-  color: #77746E;
-  font-size: 0.64rem;
-  font-weight: 500;
-  letter-spacing: 1.2px;
-}
-
-.scrollDown {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  color: var(--hero-muted);
-  font-size: 0.65rem;
-  font-weight: 500;
-  letter-spacing: 1px;
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-.scrollDown:hover {
-  color: var(--hero-accent);
-}
-
-.scrollDown svg {
-  font-size: 0.95rem;
-  transition: transform 0.2s ease;
-}
-
-.scrollDown:hover svg {
-  transform: translateY(3px);
-}
-
-/* Tablet */
-
-@media (max-width: 1000px) {
-  .heroContainer {
-    padding-right: 6%;
-    padding-left: 6%;
-  }
-
-  .heroTitle {
-    font-size: clamp(3.8rem, 9vw, 6.5rem);
-  }
-
-  .heroBottom {
-    right: 6%;
-    left: 6%;
-  }
-}
-
-/* Mobile */
 
 @media (max-width: 760px) {
-  .heroContainer {
-    min-height: max(700px, 90svh);
-    padding: 125px 24px 115px;
+  .hero {
+    min-height: auto;
+    padding-top: calc(var(--nav-height) + 5rem);
+    padding-bottom: 3rem;
   }
 
-  .introLabel {
-    margin-bottom: 25px;
-    font-size: 0.65rem;
-    letter-spacing: 1.3px;
+  .details {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
   }
 
-  .heroTitle {
-    font-size: clamp(3.25rem, 10.5vw, 5rem);
-    letter-spacing: -0.065em;
-    line-height: 1.03;
-  }
-
-  .roleWrapper {
-    gap: 8px;
-    margin-top: 25px;
-    font-size: clamp(1.15rem, 4.8vw, 1.65rem);
-  }
-
-  .heroDescription {
-    max-width: 520px;
-    margin-top: 20px;
-    font-size: 0.92rem;
-    line-height: 1.85;
-  }
-
-  .cta {
-    gap: 19px;
-    margin-top: 28px;
-  }
-
-  .profileMeta {
-    gap: 12px;
-    margin-top: 32px;
-    line-height: 1.7;
-  }
-
-  .heroBottom {
-    right: 24px;
-    bottom: 22px;
-    left: 24px;
-    padding-top: 14px;
-  }
-
-  .bottomNote {
-    display: none;
-  }
-
-  .scrollDown {
-    font-size: 0.6rem;
-  }
-
-  .sectionNumber {
-    font-size: 0.6rem;
+  .title {
+    font-size: clamp(3.25rem, 12vw, 5.5rem);
   }
 }
-
-/* Small mobile */
 
 @media (max-width: 420px) {
-  .heroContainer {
-    padding-right: 20px;
-    padding-left: 20px;
+  .title {
+    font-size: clamp(2.8rem, 12vw, 3.6rem);
+    letter-spacing: -0.065em;
   }
 
-  .heroTitle {
-    font-size: clamp(2.8rem, 10.2vw, 3.5rem);
-    overflow-wrap: normal;
-  }
-
-  .roleWrapper {
-    min-height: 58px;
-    align-items: flex-start;
+  .bottomLine {
     flex-direction: column;
-    gap: 3px;
-  }
-
-  .cta {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 14px;
-  }
-
-  .primaryButton {
-    min-height: 46px;
-  }
-
-  .profileMeta {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 9px;
-  }
-
-  .metaDivider {
-    display: none;
-  }
-}
-
-/* Accessibility */
-
-@media (prefers-reduced-motion: reduce) {
-  .primaryButton,
-  .secondaryButton,
-  .scrollDown,
-  .scrollDown svg,
-  .primaryButton svg {
-    transition: none;
-    animation: none;
+    gap: 0.65rem;
   }
 }
