@@ -5,7 +5,7 @@ import aboutImage from '../assets/about-me-image.jpg';
 
 const experience = [
   {
-    title: 'Web development',
+    title: 'Web Development',
     role: 'Yayasan Taruna Bakti · Internship',
     highlights: [
       'School website development',
@@ -15,7 +15,7 @@ const experience = [
     ],
   },
   {
-    title: 'Network & IT support',
+    title: 'Network & IT Support',
     role: 'Yayasan Taruna Bakti · Internship',
     highlights: [
       'Network administration',
@@ -26,7 +26,7 @@ const experience = [
     ],
   },
   {
-    title: 'Teaching & recognition',
+    title: 'Teaching & Recognition',
     role: 'Telkom University',
     highlights: [
       'Operating Systems practicum assistant',
