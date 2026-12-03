@@ -4,25 +4,25 @@ import styles from './Skills.module.css';
 const skillGroups = [
   {
     number: '01',
-    title: 'Programming languages',
+    title: 'Programming Languages',
     description: 'Languages used across application and software projects.',
     skills: ['JavaScript', 'PHP', 'Java', 'Python', 'Go', 'C++'],
   },
   {
     number: '02',
-    title: 'Web & application development',
+    title: 'Web & Application Development',
     description: 'Frameworks and technologies for building interfaces and applications.',
     skills: ['React', 'Next.js', 'Laravel', 'Spring Boot', 'Node.js', 'Flutter', 'HTML', 'CSS', 'Tailwind CSS'],
   },
   {
     number: '03',
-    title: 'Data & backend services',
+    title: 'Data & Backend Services',
     description: 'Databases and managed services used in project development.',
     skills: ['MySQL', 'Firebase', 'Supabase'],
   },
   {
     number: '04',
-    title: 'Tools & infrastructure',
+    title: 'Tools & Infrastructure',
     description: 'Development workflow, creative software, and infrastructure experience.',
     skills: [
       'Git',
